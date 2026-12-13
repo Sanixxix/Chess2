@@ -18,6 +18,10 @@ jobs:
       - name: Extract ZIP
         run: unzip -o ArtemChessAndroid.zip
 
+      - name: Fix Java errors
+        run: |
+          sed -i 's/volatile Process engine/volatile java.lang.Process engine/g; s/Process proc=null/java.lang.Process proc=null/g' ArtemAndroid/app/src/main/java/com/artem/chess/MainActivity.java
+
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '8.9'
