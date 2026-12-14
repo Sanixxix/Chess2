@@ -1,4 +1,4 @@
-name: Android APK V5.4 Release
+name: Android APK V5.5 Release
 
 on:
   workflow_dispatch:
@@ -18,7 +18,7 @@ jobs:
           java-version: '17'
 
       - name: Extract ZIP
-        run: unzip -o ArtemChessAndroid_v5_4.zip
+        run: unzip -o ArtemChessAndroid_v5_5.zip
 
       - name: Test board color, tracking, resume and hints
         working-directory: ArtemAndroid
@@ -48,25 +48,25 @@ jobs:
       - name: Verify APK
         run: |
           mkdir -p release
-          cp ArtemAndroid/app/build/outputs/apk/debug/app-debug.apk release/ArtemChess-V5.4.apk
-          unzip -t release/ArtemChess-V5.4.apk
-          unzip -l release/ArtemChess-V5.4.apk > apk-contents.txt
+          cp ArtemAndroid/app/build/outputs/apk/debug/app-debug.apk release/ArtemChess-V5.5.apk
+          unzip -t release/ArtemChess-V5.5.apk
+          unzip -l release/ArtemChess-V5.5.apk > apk-contents.txt
           grep 'lib/arm64-v8a/libstockfish.so' apk-contents.txt
           SDK="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           SIGNER=$(find "$SDK/build-tools" -name apksigner -type f | sort -V | tail -n 1)
           test -x "$SIGNER"
-          "$SIGNER" verify --verbose --print-certs release/ArtemChess-V5.4.apk
+          "$SIGNER" verify --verbose --print-certs release/ArtemChess-V5.5.apk
           cd release
-          sha256sum ArtemChess-V5.4.apk > SHA256SUMS.txt
+          sha256sum ArtemChess-V5.5.apk > SHA256SUMS.txt
           ls -lh
 
       - name: Publish APK to Releases
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          TAG="v5.4-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
-          gh release create "$TAG" release/ArtemChess-V5.4.apk release/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Artem Chess V5.4 - ${GITHUB_RUN_NUMBER}" --notes 'Debug APK. Stockfish 17 source: https://github.com/official-stockfish/Stockfish/tree/sf_17' --latest
+          TAG="v5.5-${GITHUB_RUN_ID}-${GITHUB_RUN_ATTEMPT}"
+          gh release create "$TAG" release/ArtemChess-V5.5.apk release/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Artem Chess V5.5 - ${GITHUB_RUN_NUMBER}" --notes 'Debug APK. Stockfish 17 source: https://github.com/official-stockfish/Stockfish/tree/sf_17' --latest
           mkdir -p downloaded
-          gh release download "$TAG" --pattern 'ArtemChess-V5.4.apk' --dir downloaded
-          cmp release/ArtemChess-V5.4.apk downloaded/ArtemChess-V5.4.apk
+          gh release download "$TAG" --pattern 'ArtemChess-V5.5.apk' --dir downloaded
+          cmp release/ArtemChess-V5.5.apk downloaded/ArtemChess-V5.5.apk
           
