@@ -1,4 +1,4 @@
-name: Android APK V3
+name: Android APK V4
 on:
   workflow_dispatch:
 jobs:
@@ -11,7 +11,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Extract ZIP
-        run: unzip -o ArtemChessAndroid_v3.zip
+        run: unzip -o ArtemChessAndroid_v4.zip
       - name: Download Stockfish
         run: |
           mkdir -p sf ArtemAndroid/app/src/main/jniLibs/arm64-v8a
@@ -29,6 +29,6 @@ jobs:
         run: unzip -l ArtemAndroid/app/build/outputs/apk/debug/app-debug.apk | grep 'lib/arm64-v8a/libstockfish.so'
       - uses: actions/upload-artifact@v4
         with:
-          name: ArtemChess-V3-APK
+          name: ArtemChess-V4-APK
           path: ArtemAndroid/app/build/outputs/apk/debug/*.apk
           
