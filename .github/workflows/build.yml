@@ -18,10 +18,6 @@ jobs:
       - name: Extract ZIP
         run: unzip -o ArtemChessAndroid_v2.zip
 
-      - name: Fix Java
-        run: |
-          find ArtemAndroid -name '*.java' -exec sed -i 's/volatile Process engine/volatile java.lang.Process engine/g; s/Process proc=null/java.lang.Process proc=null/g' {} \;
-
       - name: Download Stockfish
         run: |
           mkdir -p sf
