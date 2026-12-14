@@ -18,9 +18,22 @@ jobs:
       - name: Extract ZIP
         run: unzip -o ArtemChessAndroid.zip
 
-      - name: Fix Java errors
+      - name: Fix Java
         run: |
           sed -i 's/volatile Process engine/volatile java.lang.Process engine/g; s/Process proc=null/java.lang.Process proc=null/g' ArtemAndroid/app/src/main/java/com/artem/chess/MainActivity.java
+
+      - name: Download Stockfish
+        run: |
+          mkdir -p sf
+          curl -fL https://github.com/official-stockfish/Stockfish/releases/download/sf_17/stockfish-android-armv8.tar -o sf.tar
+          tar -xf sf.tar -C sf
+          mkdir -p ArtemAndroid/app/src/main/jniLibs/arm64-v8a
+          find sf -type f -name 'stockfish-android-armv8' -exec cp {} ArtemAndroid/app/src/main/jniLibs/arm64-v8a/libstockfish.so \;
+          test -s ArtemAndroid/app/src/main/jniLibs/arm64-v8a/libstockfish.so
+
+      - name: Native library packaging
+        run: |
+          echo 'android { packaging { jniLibs { useLegacyPackaging = true } } }' >> ArtemAndroid/app/build.gradle
 
       - uses: gradle/actions/setup-gradle@v4
         with:
